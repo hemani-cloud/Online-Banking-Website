@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Confirmation - SecureBank</title>
+      <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+       background: #9c9eaa;
+      
+    }
+      * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar */
+.navbar {
+  padding: 15px 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.logo i {
+  font-size: 2.5rem;
+}
+    .confirmation-container {
+      height: calc(100vh - 60px);
+text-align: center;
+  justify-content: center;
+  align-items: center;
+line-height: 3;
+    }
+
+    .confirmation-container h2 {
+      color: white; /* green for success */
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .checkmark {
+      font-size: 5rem;
+      color:white;
+      margin-bottom: 20px;
+    }
+
+    .details {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 1.5rem;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .btn-beneficiary {
+      display: inline-block;
+      padding: 12px 28px;
+          background:linear-gradient(to left,white,rgb(18, 17, 17));
+  color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn-beneficiary:hover {
+      background: #004c99;
+    }
+  </style>
+</head>
+<body>
+<header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-building-columns"></i>
+      <span>SecureBank</span>
+    </div>
+  </header>
+
+  <div class="confirmation-container">
+    <div class="checkmark">✔</div>
+    <h2>Payment Sent Successfully</h2>
+
+    <div class="details">
+      <p><strong>From:</strong> Account-2326 10001 45686</p>
+      <p><strong>To:</strong> Account-2326 10001 56869</p>
+    </div>
+
+    <a href="Beneficiary.html"><button class="btn-beneficiary">Add Beneficiary</button></a>
+  </div>
+</body>
+</html>

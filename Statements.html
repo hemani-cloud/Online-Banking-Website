@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SecureBank - Account Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #9c9eaa;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.top-icons {
+  display: flex;
+  align-items: center;
+  font-size: 2rem;
+  gap: 20px;
+}
+
+.profile-small {
+     width: 80px;
+    height: 80px;
+  border-radius: 50%;
+}
+
+/* Layout */
+.container {
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 340px;
+background: #9c9eaa;
+  padding: 20px;
+  font-size: 1.2rem;
+  min-height: 80vh;
+  border-right: 1px solid #888;
+  position: relative;
+}
+
+.profile {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profile img {
+    width: 80px;
+    height: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.menu {
+  list-style: none;
+}
+
+.menu li {
+  padding: 12px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.menu li.active,
+.menu li:hover {
+  background: #5f6d8c;
+  color: white;
+}
+.menu a{
+  text-decoration: none;
+  color: black;
+}
+.bottom-links a{
+  text-decoration: none;
+  color: black;
+}
+.bottom-links {
+  position: absolute;
+  bottom: 20px;
+  font-size: 1.5rem;
+}
+
+/* Main */
+.main{
+    flex:1;
+    padding:35px 45px;
+}
+
+/* Header Card */
+.header-card{
+    padding:20px;
+    border-radius:10px;
+    border:1px solid #d6dbe4;
+    margin-bottom:25px;
+}
+
+.header-card h1{
+    font-size: 2rem;
+    color:#2f3b52;
+}
+
+/* Account Summary */
+.section-title{
+    font-weight:600;
+    font-size: 1.5rem;
+    margin:20px 0 15px;
+    color:#2f3b52;
+}
+
+.summary-box{
+    font-size: 1.5rem;
+    padding:20px;
+    border-radius:10px;
+    border:1px solid #d6dbe4;
+    margin-bottom:25px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+    font-size: 1.2rem;
+    color:#4a5568;
+}
+
+/* Filter Controls */
+.filter-group{
+    margin-bottom:25px;
+}
+
+.filter-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.filter-btn{
+    flex:1;
+    padding:10px;
+    background:#4a5d7a;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:1.2rem;
+}
+
+.filter-btn.active{
+    background:#2f3b52;
+}
+
+.search-box{
+    width:100%;
+    padding:10px;
+    border-radius:6px;
+    border:none;
+    background:#4a5d7a;
+    color:#fff;
+}
+
+/* Table */
+.table-card{
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 8px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+thead{
+    background:#4a5d7a;
+    color:#fff;
+}
+
+th, td{
+    padding:14px 18px;
+    text-align:left;
+}
+
+tbody tr{
+    border-bottom:1px solid #e2e8f0;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:6px;
+    font-size:1.2rem;
+    color:#fff;
+}
+
+.completed{
+    background:#4a5d7a;
+}
+
+/* Download Section */
+.download-section{
+    margin-bottom:30px;
+}
+
+.download-btn{
+    padding:8px 14px;
+    margin-right:10px;
+    background:#4a5d7a;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:1.2rem;
+}
+
+.download-btn:hover{
+    background:#2f3b52;
+}
+
+/* No Transaction */
+.no-transaction{
+    text-align:center;
+    margin-top:40px;
+    font-size:1.2rem;
+    color:#4a5568;
+}
+
+.refresh-btn{
+    margin-top:15px;
+    font-size:1.2rem;
+    padding:8px 16px;
+    background:#4a5d7a;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+/* Footer */
+.footer {
+  background:white;
+    padding: 30px;
+  color:black;
+  text-align: center;
+ width: 100%;
+}
+
+.footer-nav {
+  margin-bottom: 35px;
+}
+
+.footer-nav a {
+ color: black;
+ margin-bottom: 30px;
+  text-decoration: none;
+  margin: 0 12px;
+  font-size: 1.8rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #f1f1f1;
+}
+
+.copyright {
+  font-size: 1.8rem;
+  margin-top: 5px;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .promo-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Top Navbar -->
+<header class="topbar">
+  <div class="logo">
+    <i class="fa-solid fa-building-columns"></i>
+    <a style="text-decoration: none;color: black;" href="Home.html">SecureBank</a>
+  </div>
+
+  <div class="top-icons">
+    <a href="Notifications.html"><i class="fa-regular fa-bell"></i></a>
+    <a href="Profile and Settings.html"><img src="Images/Depth 7, Frame 5.jpg" class="profile-small"></a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="profile">
+      <img src="Images/ce6fb688ea46465e11d32eefc1127b90b0459f8f.png">
+      <h4>Emily Carter</h4>
+    </div>
+
+    <ul class="menu">
+      <a href="Dashboard.html"><li><i class="fa-solid fa-house"></i> Dashboard</li></a>
+      <a href="Accounts.html"><li><i class="fa-solid fa-wallet"></i> Accounts</li></a>
+      <a href="Payment.html"><li><i class="fa-solid fa-dollar-sign"></i> Payments</li></a>
+      <a href="Transfers History.html"><li><i class="fa-solid fa-arrow-right-arrow-left"></i> Transfers</li></a>
+      <a href="Statements.html"><li class="active"><i class="fa-solid fa-file-lines"></i> Statements</li></a>
+      <a href="Cards.html"><li><i class="fa-solid fa-credit-card"></i> Cards</li></a>
+    </ul>
+
+    <div class="bottom-links">
+      <a href="Help and Support.html"><p><i class="fa-regular fa-circle-question"></i> Help and Support</p></a>
+      <a href="Profile and Settings.html"><p><i class="fa-solid fa-gear"></i> Profile & Settings</p></a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+<div class="main">
+
+    <!-- Header -->
+    <div class="header-card">
+        <h1>Account Statement</h1>
+    </div>
+
+    <!-- Account Summary -->
+    <div class="section-title">Account Summary</div>
+    <div class="summary-box">
+        <div class="summary-row">
+            <span>Account Holder</span>
+            <span>Sophia Carter</span>
+        </div>
+        <div class="summary-row">
+            <span>Account Number</span>
+            <span>1234567890</span>
+        </div>
+        <div class="summary-row">
+            <span>Account Type</span>
+            <span>Checking Account</span>
+        </div>
+        <div class="summary-row">
+            <span>Available Balance</span>
+            <span>$5,432.10</span>
+        </div>
+        <div class="summary-row">
+            <span>Statement Date</span>
+            <span>July 26, 2024</span>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="section-title">Filter & Controls</div>
+    <div class="filter-group">
+        <div class="filter-row">
+            <button class="filter-btn active">Last 7 Days</button>
+            <button class="filter-btn">Last 30 Days</button>
+            <button class="filter-btn">Custom Date</button>
+        </div>
+
+        <div class="filter-row">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Credit</button>
+            <button class="filter-btn">Debit</button>
+        </div>
+
+        <input type="text" class="search-box" placeholder="Search transactions">
+    </div>
+
+    <!-- Transaction Table -->
+    <div class="section-title">Transaction Statement</div>
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Reference Number</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Grocery Shopping</td>
+                    <td>-$75.50</td>
+                    <td>2024-01-15</td>
+                    <td>TXN123456</td>
+                    <td><span class="status completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Salary Deposit</td>
+                    <td>+$3,500.00</td>
+                    <td>2024-01-14</td>
+                    <td>TXN123457</td>
+                    <td><span class="status completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Pending Transfer</td>
+                    <td>-$250.00</td>
+                    <td>2024-01-16</td>
+                    <td>TXN123458</td>
+                    <td><span class="status pending">Pending</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Download Section -->
+    <div class="section-title">Download & Export</div>
+    <div class="download-section">
+        <button class="download-btn">Download as PDF</button>
+        <button class="download-btn">Download as Excel</button>
+        <button class="download-btn">Email Statement</button>
+    </div>
+
+    <!-- No Transactions -->
+    <div class="no-transaction">
+        <img src="Images/Depth 6, Frame 0.jpg">
+        <h3>No Transactions Found</h3>
+        <p>There are no transactions matching your search criteria.</p>
+        <button class="refresh-btn">Refresh</button>
+    </div>
+
+</div>
+
+</div>
+<footer class="footer">
+  <div class="footer-nav">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Features</a>
+    <a href="#">Contact</a>
+    <a href="#">Disclaimer: This is a mock UI</a>
+  </div>
+  
+  <p class="copyright">© 2026 Online Banking Mock. All rights reserved.</p>
+</footer>
+</body>
+</html>

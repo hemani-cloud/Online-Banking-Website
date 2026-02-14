@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureBank – OTP Verification</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #9c9eaa;
+  color: #ffffff;
+}
+
+/* Navbar */
+.navbar {
+  padding: 15px 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.logo i {
+  font-size: 20px;
+}
+
+/* OTP Info Box */
+.otp-info {
+  margin: 20px;
+  padding: 20px;
+  background: #4d566b;
+  border-radius: 12px;
+  color: #000;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* OTP Section */
+.otp-section {
+  text-align: center;
+  margin-top: 100px;
+  padding: 20px;
+}
+
+.otp-section h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.otp-section p {
+  color: #2f3340;
+  margin-bottom: 30px;
+}
+
+/* OTP Boxes */
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.otp-inputs input {
+  width: 55px;
+  height: 55px;
+  font-size: 22px;
+  text-align: center;
+  border: none;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #000;
+}
+
+/* Button */
+.verify-btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(to right, #2f3340, #6b7896);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.verify-btn:hover {
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .otp-inputs input {
+    width: 45px;
+    height: 45px;
+  }
+
+  .otp-section {
+    margin-top: 60px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-building-columns"></i>
+      <span>SecureBank</span>
+    </div>
+  </header>
+
+  <!-- OTP Info Box -->
+  <div class="otp-info">
+    <p><strong>IOB -Bank verification</strong></p>
+    <p>Your OTP is hear,- <strong>232345</strong></p>
+    <p>Related about Bank Account Register</p>
+  </div>
+
+  <!-- OTP Section -->
+  <section class="otp-section">
+    <h2>Enter OTP</h2>
+    <p>Please enter the One-Time Password (OTP) sent to your registered mobile number for verification.</p>
+
+    <div class="otp-inputs">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+    </div>
+
+    <a href="Dashboard.html"><button class="verify-btn">Verify & Register</button></a>
+  </section>
+
+</body>
+</html>
